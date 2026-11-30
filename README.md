@@ -7266,7 +7266,29 @@ Si bien los commits muestran participación distinta por parte de los integrante
 
 #### 7.2.2.1. Sprint Planning 2.
 
+El Sprint 2 corresponde al sprint final de Lifeline y contempla todas las historias pendientes del Product Backlog. El Sprint 1 consideró 51 historias de usuario y técnicas, equivalentes a 192 story points; por tanto, este sprint incorpora las 10 historias restantes, que suman 47 story points. Con ello, la planificación de ambos sprints cubre las 61 historias y los 239 story points del alcance definido, sin volver a contabilizar las historias incluidas en el Sprint 1.
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <tbody>
+    <tr><th>Sprint #</th><td>2</td></tr>
+    <tr><th colspan="2" align="center">Sprint Planning Background</th></tr>
+    <tr><td>Date</td><td>16/11/2026</td></tr>
+    <tr><td>Time</td><td>09:00 AM</td></tr>
+    <tr><td>Location</td><td>Reunión virtual mediante la aplicación Discord</td></tr>
+    <tr><td>Prepared By</td><td>Natalia Roman</td></tr>
+    <tr><td>Attendees (to planning meeting)</td><td>Natalia Roman, Angelo Solano, July Paico y Diego Cacho</td></tr>
+    <tr><td>Sprint 1 Review Summary</td><td>El Sprint 1 entregó el flujo principal para ciudadanos y personal médico considerando las funcionalidades de registro y acceso, consultas mediante texto, voz, fotografías y ubicación, orientación sin conexión mediante RAG, almacenamiento local, sincronización, historial y gestión de casos. En ese sentido, formó una primera versión funcional del demo.</td></tr>
+    <tr><td>Sprint 1 Retrospective Summary</td><td>La colaboración del Sprint 1 destacó por el apoyo entre integrantes, la distribución de tareas según sus fortalezas, las revisiones de código y las pruebas funcionales. Además de ello, se destaca el esfuerzo del equipo por seguir buscando maneras de mejorar el desempeño de la aplicación, aspecto que se desea conservar para este segundo sprint.</td></tr>
+    <tr><th colspan="2" align="center">Sprint Goal &amp; User Stories</th></tr>
+    <tr><td>Sprint 2 Goal</td><td>Completar el alcance de Lifeline mediante la optimización de fotografías, entradas multimodales, búsqueda médica y ejecución de la IA local, así como evaluar la precisión y claridad de las indicaciones, proteger las fotografías y los datos médicos, asegurar la persistencia local mediante transacciones atómicas y el uso eficiente del almacenamiento del dispositivo. Asimismo, se planea integrar y validar todos los componentes mencionados con el flujo implementado en el Sprint 1 para preparar la entrega final.</td></tr>
+    <tr><td>Sprint 2 Velocity</td><td>47</td></tr>
+    <tr><td>Sum of Story Points</td><td>239</td></tr>
+  </tbody>
+</table>
+
 #### 7.2.2.2. Sprint Backlog 2.
+
+
 
 #### 7.2.2.3. Development Evidence for Sprint Review.
 
