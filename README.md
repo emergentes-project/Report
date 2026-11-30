@@ -7288,7 +7288,243 @@ El Sprint 2 corresponde al sprint final de Lifeline y contempla todas las histor
 
 #### 7.2.2.2. Sprint Backlog 2.
 
-
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr><th>Sprint #</th><th colspan="7">Sprint 2</th></tr>
+    <tr><th colspan="2">User Story / Technical Story</th><th colspan="6">Work-Item / Task</th></tr>
+    <tr><th>Id</th><th>Title</th><th>Id</th><th>Title</th><th>Description</th><th>Estimation<br>(Hours)</th><th>Assigned To</th><th>Status<br>(To-do / In Progress / Done)</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td rowspan="3">TS03</td>
+      <td rowspan="3">Compresión y optimización de fotografías adjuntas</td>
+      <td>T186</td>
+      <td>Comprimir fotografías adjuntas</td>
+      <td>Reducir el tamaño de la imagen antes de guardarla.</td>
+      <td>4</td>
+      <td>Natalia Roman</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T187</td>
+      <td>Validar límites de imagen</td>
+      <td>Comprobar el tamaño y la legibilidad de la foto comprimida.</td>
+      <td>3</td>
+      <td>Diego Cacho</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T188</td>
+      <td>Mostrar errores de compresión</td>
+      <td>Avisar al ciudadano si la foto no puede prepararse para el envío.</td>
+      <td>2</td>
+      <td>July Paico</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td rowspan="3">TS04</td>
+      <td rowspan="3">Optimización del procesamiento de entradas multimodales</td>
+      <td>T189</td>
+      <td>Optimizar preparación de entradas</td>
+      <td>Preparar texto, transcripciones y fotos sin bloquear la interfaz.</td>
+      <td>5</td>
+      <td>Natalia Roman</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T190</td>
+      <td>Medir tiempos de procesamiento</td>
+      <td>Comparar la respuesta con consultas que combinan texto, audio y fotos.</td>
+      <td>3</td>
+      <td>Diego Cacho</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T191</td>
+      <td>Controlar memoria de archivos</td>
+      <td>Liberar recursos temporales al terminar o cancelar el procesamiento.</td>
+      <td>4</td>
+      <td>Angelo Solano</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td rowspan="2">TS07</td>
+      <td rowspan="2">Optimización de la búsqueda de información médica</td>
+      <td>T192</td>
+      <td>Ajustar búsqueda del índice local</td>
+      <td>Reducir el tiempo de consulta y priorizar los fragmentos relevantes.</td>
+      <td>4</td>
+      <td>Natalia Roman</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T193</td>
+      <td>Verificar relevancia de resultados</td>
+      <td>Medir la búsqueda y comprobar la respuesta cuando no hay coincidencias.</td>
+      <td>3</td>
+      <td>Angelo Solano</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td rowspan="3">TS12</td>
+      <td rowspan="3">Optimización de la latencia y el consumo de recursos de la IA</td>
+      <td>T194</td>
+      <td>Medir rendimiento del modelo local</td>
+      <td>Registrar latencia y uso de memoria en dispositivos de prueba.</td>
+      <td>4</td>
+      <td>Natalia Roman</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T195</td>
+      <td>Probar inferencia con recursos limitados</td>
+      <td>Comprobar la estabilidad durante consultas consecutivas sin conexión.</td>
+      <td>4</td>
+      <td>Diego Cacho</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T196</td>
+      <td>Ajustar ejecución de la inferencia</td>
+      <td>Limitar el contexto y revisar el uso de recursos durante la generación.</td>
+      <td>6</td>
+      <td>Natalia Roman</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td rowspan="3">TS14</td>
+      <td rowspan="3">Evaluación de la precisión y claridad de las indicaciones</td>
+      <td>T197</td>
+      <td>Preparar consultas de evaluación</td>
+      <td>Definir casos de prueba y resultados esperados a partir de las fuentes médicas.</td>
+      <td>3</td>
+      <td>July Paico</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T198</td>
+      <td>Revisar claridad de las respuestas</td>
+      <td>Comprobar el orden de las indicaciones y la comprensión del lenguaje.</td>
+      <td>3</td>
+      <td>Diego Cacho</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T199</td>
+      <td>Registrar resultados de la evaluación</td>
+      <td>Contrastar las respuestas con sus fuentes y anotar las discrepancias.</td>
+      <td>4</td>
+      <td>Natalia Roman</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td rowspan="3">TS17</td>
+      <td rowspan="3">Almacenamiento seguro de fotografías y datos médicos</td>
+      <td>T200</td>
+      <td>Proteger fotografías locales</td>
+      <td>Guardar las imágenes en el almacenamiento privado de la aplicación.</td>
+      <td>4</td>
+      <td>Angelo Solano</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T201</td>
+      <td>Restringir acceso a datos médicos</td>
+      <td>Aplicar los controles de acceso a los datos guardados en el dispositivo.</td>
+      <td>4</td>
+      <td>Natalia Roman</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T202</td>
+      <td>Comprobar acceso a datos protegidos</td>
+      <td>Verificar que una sesión distinta no pueda consultar los datos protegidos.</td>
+      <td>3</td>
+      <td>July Paico</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td rowspan="2">TS19</td>
+      <td rowspan="2">Transacciones atómicas para la persistencia local</td>
+      <td>T203</td>
+      <td>Guardar consultas en una transacción</td>
+      <td>Registrar la consulta y su entrada en la cola como una sola operación.</td>
+      <td>5</td>
+      <td>Angelo Solano</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T204</td>
+      <td>Verificar reversión ante fallos</td>
+      <td>Simular un error de escritura y comprobar que no queden datos parciales.</td>
+      <td>3</td>
+      <td>Natalia Roman</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td rowspan="2">TS20</td>
+      <td rowspan="2">Gestión eficiente del almacenamiento del dispositivo</td>
+      <td>T205</td>
+      <td>Limpiar archivos temporales</td>
+      <td>Eliminar archivos que ya no se usan y conservar los adjuntos pendientes.</td>
+      <td>4</td>
+      <td>Angelo Solano</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T206</td>
+      <td>Validar el aviso de espacio insuficiente</td>
+      <td>Comprobar el mensaje y la integridad de las consultas pendientes.</td>
+      <td>2</td>
+      <td>July Paico</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td rowspan="2">TS25</td>
+      <td rowspan="2">Registro y monitoreo de errores de sincronización</td>
+      <td>T207</td>
+      <td>Registrar fallos de sincronización</td>
+      <td>Anotar el tipo de error, la operación afectada y su estado pendiente.</td>
+      <td>4</td>
+      <td>Angelo Solano</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T208</td>
+      <td>Revisar errores recurrentes</td>
+      <td>Agrupar los fallos por tipo y comprobar su frecuencia en los registros.</td>
+      <td>3</td>
+      <td>Diego Cacho</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td rowspan="3">US21</td>
+      <td rowspan="3">Notificaciones sobre la sincronización y atención del caso</td>
+      <td>T209</td>
+      <td>Notificar la asignación del caso</td>
+      <td>Emitir un aviso local cuando la aplicación reciba la actualización de asignación.</td>
+      <td>4</td>
+      <td>Angelo Solano</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T210</td>
+      <td>Avisar que la consulta sigue pendiente</td>
+      <td>Mostrar un aviso si falla el intento de sincronización.</td>
+      <td>3</td>
+      <td>Natalia Roman</td>
+      <td>Done</td>
+    </tr>
+    <tr>
+      <td>T211</td>
+      <td>Verificar avisos de seguimiento</td>
+      <td>Probar ambos avisos y comprobar que no se repitan para el mismo evento.</td>
+      <td>3</td>
+      <td>Diego Cacho</td>
+      <td>Done</td>
+    </tr>
+  </tbody>
+</table>
 
 #### 7.2.2.3. Development Evidence for Sprint Review.
 
