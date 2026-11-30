@@ -7350,12 +7350,12 @@ La evidencia gráfica de contribuciones registradas en GitHub para el informe y 
 
 | Nombre | Imagen |
 | --- | --- |
-| Reporte | <img src="public/assets/images/chapter-7/Insights-Report-TF.png"> |
-| App móvil | <img src="public/assets/images/chapter-7/Insights-App-TF.png"> |
-| Backend | <img src="public/assets/images/chapter-7/Insights-Back-TF.png"> |
-| Broker | <img src="public/assets/images/chapter-7/Insights-Broker-TF.png"> |
-| Worker | <img src="public/assets/images/chapter-7/Insights-Worker-TF.png"> |
-| Landing page | <img src="public/assets/images/chapter-7/Insights-Web-TF.png"> |
+| Reporte | <img src="public/assets/images/chapter-7/Insights-Report-TF.jpeg"> |
+| App móvil | <img src="public/assets/images/chapter-7/Insights-App-TF.jpeg"> |
+| Backend | <img src="public/assets/images/chapter-7/Insights-Back-TF.jpeg"> |
+| Broker | <img src="public/assets/images/chapter-7/Insights-Broker-TF.jpeg"> |
+| Worker | <img src="public/assets/images/chapter-7/Insights-Worker-TF.jpeg"> |
+| Landing page | <img src="public/assets/images/chapter-7/Insights-Web-TF.jpeg"> |
 
 ## 7.3. Validation Interviews.
 
