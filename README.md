@@ -7276,9 +7276,86 @@ Si bien los commits muestran participación distinta por parte de los integrante
 
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review.
 
+En el Sprint 2 se consolidó y expandió la documentación técnica de los servicios web del backend de Lifeline mediante OpenAPI 3.0 con SpringDoc (Lifeline Backend API, versión 1.1.0). Se mantiene el esquema de seguridad global con token Bearer JWT (bearerAuth). La interfaz interactiva de Swagger UI se encuentra disponible en el entorno local a través de http://localhost:8080/swagger-ui/index.html. Siguiendo las directrices de seguridad de la solución, en el perfil de producción (prod) de Azure App Service la exposición pública del contrato se encuentra deshabilitada (springdoc.api-docs.enabled: false, springdoc.swagger-ui.enabled: false), canalizándose todo el consumo mediante el API Gateway / Load Balancer en NGINX desplegado en la máquina virtual (https://lifeline-broker-bf52ef8b.canadacentral.cloudapp.azure.com).
+
+A continuación, se detallan los endpoints documentados organizados por bounded context y ámbito operativo.
+
+**IAM (Identity and Access Management)**
+
+| Método | Endpoint | Acción implementada | Parámetros | Acceso |
+| --- | --- | --- | --- | --- |
+| POST | `/api/v1/authentication/sign-up/citizens` | Registrar a un nuevo ciudadano en la plataforma | Body: datos de identidad, contacto y credenciales | Público |
+| POST | `/api/v1/authentication/sign-up/medical-professionals` | Registrar a un profesional médico con respuesta ágil y validación de colegiatura | Body: datos personales, categoría, colegiatura y especialidad | Público |
+| POST | `/api/v1/authentication/sign-in` | Iniciar sesión y emitir token Bearer JWT | Body: correo electrónico y contraseña | Público |
+| POST | `/api/v1/authentication/sign-out` | Cerrar sesión y revocar el token activo | Header: `Authorization` | Autenticado |
+| GET | `/api/v1/roles` | Listar los roles del sistema (utilizado además como readiness probe por el worker) | — | Público |
+| GET | `/api/v1/users/me` | Consultar los datos de cuenta del usuario autenticado | Header: `Authorization` | Autenticado |
+| PUT | `/api/v1/users/me` | Actualizar nombre y número telefónico del usuario | Body: nombre y teléfono | Autenticado |
+| GET | `/api/v1/citizen-profiles/me` | Consultar perfil detallado de ciudadano | Header: `Authorization` | Ciudadano |
+| PUT | `/api/v1/citizen-profiles/me` | Actualizar información del perfil de ciudadano | Body: datos del perfil | Ciudadano |
+| GET | `/api/v1/medical-profiles/me` | Consultar perfil profesional médico y estado de habilitación | Header: `Authorization` | Personal médico |
+| PUT | `/api/v1/medical-profiles/me` | Actualizar perfil profesional y reverificar colegiatura ante cambios | Body: datos del perfil | Personal médico |
+
+**Case Management**
+
+| Método | Endpoint | Acción implementada | Parámetros | Acceso |
+| --- | --- | --- | --- | --- |
+| POST | `/api/v1/consultation-submissions` | Recibir consulta sincronizada con validación de identidad autenticada, clave de idempotencia y datos clínicos ampliados (alergias, tipo de sangre, contactos) | Body: consulta, paciente ampliado, ubicación, orientación; Header opcional: `Idempotency-Key` | Autenticado / Invitado |
+| GET | `/api/v1/consultation-submissions/{consultationId}/tracking` | Consultar el estado de sincronización y avance de atención de una consulta | Path: `consultationId`; Header: `Authorization` (ciudadano) o `X-Consultation-Token` (invitado) | Ciudadano propietario / Invitado autorizado |
+| GET | `/api/v1/consultation-submissions` | Filtrar consultas recibidas por provincia y solicitud de apoyo | Query: `province`, `helpRequested` | Personal médico |
+| GET | `/api/v1/consultation-submissions/{consultationId}` | Consultar el detalle clínico de una consulta recibida | Path: `consultationId` | Autenticado |
+| POST | `/api/v1/consultation-submissions/{consultationId}/photo` | Subir fotografía de la emergencia a Cloudinary (hasta 10 MB) | Path: `consultationId`; multipart: archivo de imagen | Autenticado |
+| GET | `/api/v1/consultation-submissions/{consultationId}/photo` | Obtener URL temporal segura de la fotografía de evidencia | Path: `consultationId` | Autenticado |
+| GET | `/api/v1/cases` | Listar casos médicos considerando únicamente asignaciones activas (sin arrastrar médicos anteriores) | Query: `status` y otros filtros | Personal médico |
+| GET | `/api/v1/cases/paged` | Listar casos con paginación y asignaciones vigentes | Query: `status`, `assignmentRelation`, `priority`, `province`, `page`, `size` | Personal médico |
+| GET | `/api/v1/cases/me` | Listar casos asociados al ciudadano autenticado | Header: `Authorization` | Ciudadano |
+| GET | `/api/v1/cases/me/paged` | Listar casos del ciudadano con paginación | Query: `status`, `priority`, `province`, `page`, `size` | Ciudadano |
+| GET | `/api/v1/cases/{caseId}` | Ver el detalle operativo y clínico de un caso | Path: `caseId` | Autenticado |
+| GET | `/api/v1/cases/{caseId}/history` | Ver historial cronológico de transiciones y estados del caso | Path: `caseId` | Autenticado |
+| POST | `/api/v1/cases/{caseId}/assign` | Autoasignar caso disponible a un médico habilitado | Path: `caseId` | Personal médico |
+| PATCH | `/api/v1/cases/{caseId}/status` | Cambiar el estado del caso (`IN_PROGRESS`, etc.) | Path: `caseId`; body: nuevo estado | Personal médico |
+| POST | `/api/v1/cases/{caseId}/close` | Cerrar el caso con observaciones y resumen médico | Path: `caseId`; body: observaciones | Personal médico |
+
+**Operaciones Internas y Recuperación del Outbox (Operational & Worker Services)**
+
+| Método | Endpoint | Acción implementada | Parámetros | Acceso |
+| --- | --- | --- | --- | --- |
+| POST | `/api/v1/internal/case-jobs/{jobId}` | Procesar trabajo de caso de manera idempotente consumido por el worker desde ActiveMQ Artemis | Path: `jobId`; Header: `Authorization` (sujeto `lifeline-worker`) | Servicio interno (`lifeline-worker`) |
+| GET | `/api/v1/internal/outbox/failed` | Listar eventos del Transactional Outbox que agotaron reintentos (`FAILED`) para auditoría técnica sin exponer datos sensibles del paciente | Query: `page`, `size`; Header: `Authorization` | Servicio interno / Operaciones |
+| POST | `/api/v1/internal/outbox/{id}/retry` | Reprocesar y reencolar manualmente un evento outbox fallido sin duplicar casos | Path: `id`; Header: `Authorization` | Servicio interno / Operaciones |
+
+**Commits relacionados con los servicios (Sprint 2)**
+
+| Repository | Branch | Commit ID | Commit Message | Committed on Date |
+| --- | --- | --- | --- | --- |
+| lifeline-backend | main | `b60bf23f14f0946f404ccccb4605553707bdb5d2` | fix: return medical signup before verification | 30-11-26 |
+| lifeline-backend | main | `fce4c554e859369a281cde43ebd4766a8ab175b5` | Limita conexiones PostgreSQL para las dos instancias | 30-11-26 |
+| lifeline-backend | main | `4c219f348b5ba2a338b4db0279bff056838aa0c6` | Retira mensajería Firebase sin alterar gestión de casos | 30-11-26 |
+| lifeline-backend | main | `c5645cf337f55495c721926c577f5e9e21372e79` | fix medical profile error | 29-11-26 |
+| lifeline-backend | main | `2c6c2a93188c9063fba23539df09d6fc105a648b` | Valida identidad enviada | 29-11-26 |
+| lifeline-backend | main | `a03a4c7e37336dad3df1d8c99e22dd29fd3a82c4` | Versiona esquema PostgreSQL | 29-11-26 |
+| lifeline-backend | main | `84b20f89315815b8d9956e425bf4c20caca47fff` | Protege identidad ciudadana | 29-11-26 |
+| lifeline-backend | main | `2091e62abb4301bdb53d181e8d3b8c26563549c6` | Amplía datos paciente | 29-11-26 |
+| lifeline-backend | main | `44949977938e6fd15a232d58c60e277944c1b890` | Fix reliable consultation delivery, scoped tracking and outbox recovery | 28-11-26 |
+| lifeline-worker | main | `badce1ad457ec1737b5f0f03e4d024eb2bce54b9` | Wait for backend readiness and persist transactional dead letters | 28-11-26 |
+| lifeline-broker | main | `78b5b194069bd41e37b79cac611c51be01f32d80` | Persist queues at startup and upgrade existing Azure broker to TLS | 28-11-26 |
+
 #### 7.2.2.7. Software Deployment Evidence for Sprint Review.
 
 #### 7.2.2.8. Team Collaboration Insights during Sprint.
+
+Durante el transcurso del Sprint 2, la colaboración del equipo se concentró en elevar los atributos de resiliencia, alta disponibilidad, tolerancia a fallos y accesibilidad universal del ecosistema Lifeline, cerrando la brecha entre la arquitectura táctica y el despliegue productivo. La interacción de los integrantes se coordinó a través de GitHub Projects, sesiones de revisión cruzada de código (code review) y pruebas funcionales de integración extremo a extremo (E2E), gestionando ramas bajo la estrategia GitFlow (correcciones-lifeline, develop, main).
+
+La evidencia gráfica de contribuciones registradas en GitHub para el informe y cada uno de los productos digitales del repositorio se presenta a continuación:
+
+| Nombre | Imagen |
+| --- | --- |
+| Reporte | <img src="public/assets/images/chapter-7/Insights-Report-TF.png"> |
+| App móvil | <img src="public/assets/images/chapter-7/Insights-App-TF.png"> |
+| Backend | <img src="public/assets/images/chapter-7/Insights-Back-TF.png"> |
+| Broker | <img src="public/assets/images/chapter-7/Insights-Broker-TF.png"> |
+| Worker | <img src="public/assets/images/chapter-7/Insights-Worker-TF.png"> |
+| Landing page | <img src="public/assets/images/chapter-7/Insights-Web-TF.png"> |
 
 ## 7.3. Validation Interviews.
 
