@@ -412,6 +412,8 @@ Repositorio del informe: [GitHub — emergentes-project/Report](https://github.c
       Expliqué al equipo los criterios utilizados para los sistemas de etiquetado, búsqueda y navegación, así como el propósito de los SEO Tags y Meta Tags. También presenté los diagramas de arquitectura a nivel de componentes (C3) de todos los bounded contexts, describiendo las responsabilidades de sus componentes y sus relaciones. Utilicé los diagramas como apoyo para sustentar las decisiones técnicas y facilitar la comprensión de la organización de la solución.<br><br>
       <strong>TB2:</strong><br>
       Conduje entrevistas de validación con ciudadanos y personal médico, adaptando las preguntas al perfil de cada entrevistado y consignando sus respuestas para el registro del Sprint 1. En las reuniones del equipo expliqué el despliegue del broker, del worker y del backend, así como la evidencia de publicación de la landing y de la aplicación móvil. También presenté el Video About-the-Product y los insights de colaboración del sprint, de modo que el resto de integrantes pudiera alinear sus secciones con el estado real de la implementación.<br><br>
+      <strong>TF1:</strong><br>
+      En las reuniones del Sprint 2 expliqué al equipo el endurecimiento del broker y del worker, en particular la cola durable, la activación de TLS, la recuperación de trabajos fallidos y la prueba de idempotencia para evitar casos duplicados. También presenté la evidencia de despliegue del Sprint 2, los insights de colaboración y la reelaboración del Video About-the-Product, adaptando el mensaje técnico para que el resto de integrantes alineara sus secciones con el cierre final del producto.<br><br>
       <strong>Roman Cruz, Natalia Bertha</strong><br>
       <strong>TB1:</strong><br>
       Participé en las reuniones para la planificación, coordinación y discusión de acuerdos respecto a la elaboración del trabajo, así como me encargué de dirigir el EventStorming para formar los bounded contexts de la aplicación. Además, me encargué de parte del registro de entrevistas.<br><br>
@@ -444,7 +446,9 @@ Repositorio del informe: [GitHub — emergentes-project/Report](https://github.c
       <strong>TP1:</strong><br>
       Durante esta fase, el equipo logró coordinar eficientemente las correcciones y avances, estructurando las presentaciones orales y guiones de sustentación de manera objetiva para exponer el estado actual de la arquitectura y diseño con total claridad.<br><br>
       <strong>TB2:</strong><br>
-      En esta entrega, la comunicación oral permitió articular de forma efectiva el trabajo técnico del Sprint 1 con las necesidades reales de los usuarios, logrando que el equipo comprendiera y priorizara las mejoras de interfaz tras analizar el feedback obtenido en la evaluación heurística y la entrevista con el personal médico.
+      En esta entrega, la comunicación oral permitió articular de forma efectiva el trabajo técnico del Sprint 1 con las necesidades reales de los usuarios, logrando que el equipo comprendiera y priorizara las mejoras de interfaz tras analizar el feedback obtenido en la evaluación heurística y la entrevista con el personal médico.<br><br>
+      <strong>TF1:</strong><br>
+      En la entrega final, el equipo explicó con claridad el cierre del Sprint 2: el despliegue, el balanceador, el endurecimiento del broker y del worker, y las mejoras de la aplicación móvil. La comunicación oral permitió alinear a todos los integrantes con el estado real del producto y preparar la sustentación del Trabajo Final.
     </td>
   </tr>
   <tr>
@@ -457,6 +461,8 @@ Repositorio del informe: [GitHub — emergentes-project/Report](https://github.c
       Elaboré las secciones de Labeling Systems, Searching Systems, SEO Tags and Meta Tags y Navigation Systems, documentando los criterios para identificar, localizar y recorrer la información de la solución. Además, desarrollé los diagramas de arquitectura a nivel de componentes (C3) de todos los bounded contexts. Describí sus componentes, responsabilidades y relaciones, empleando términos consistentes y explicaciones claras para facilitar la comprensión de las decisiones de arquitectura y su integración con las demás secciones del informe.<br><br>
       <strong>TB2:</strong><br>
       Documenté la configuración del entorno de desarrollo, la gestión del código fuente, la guía de estilo y la configuración de despliegue. Elaboré la evidencia de despliegue del Sprint Review, los insights de colaboración del sprint y el Video About-the-Product. Redacté las conclusiones y recomendaciones de esta entrega, e incorporé en el informe la descripción escrita del broker ActiveMQ, del worker asíncrono, de la persistencia offline con sincronización, de la integración con Cloudinary y de las notificaciones de sincronización y atención, con un lenguaje claro para un lector académico y técnico.<br><br>
+      <strong>TF1:</strong><br>
+      Documenté la evidencia de despliegue del Sprint 2 y los insights de colaboración del sprint final. Redacté las conclusiones y recomendaciones del informe, y describí por escrito el cierre técnico del broker y del worker, incluyendo la cola durable, TLS, la recuperación de trabajos fallidos, la idempotencia extremo a extremo y el apoyo a la sincronización automática y a las notificaciones push. También reelaboré el Video About-the-Product, manteniendo un lenguaje claro para un lector académico y técnico.<br><br>
       <strong>Roman Cruz, Natalia Bertha</strong><br>
       <strong>TB1:</strong><br>
       Me encargué de la redacción del startup profile y del planteamiento del caso y solución que queríamos abordar. Además, redacté las user stories junto con sus criterios de aceptación, así como realicé el diseño y análisis de las entrevistas. Por último, me encargué de la documentación del EventStorming y justificación de los bounded contexts definidos.<br><br>
@@ -489,7 +495,9 @@ Repositorio del informe: [GitHub — emergentes-project/Report](https://github.c
       <strong>TP1:</strong><br>
       El equipo mantuvo la rigurosidad en la documentación escrita de los nuevos avances y las correcciones, logrando además plasmar el trabajo en diapositivas estructuradas con un nivel de redacción preciso, accesible y profesional según el público objetivo.<br><br>
       <strong>TB2:</strong><br>
-      La rigurosidad en la documentación técnica (evidencias de repositorios y pruebas en Gherkin) junto con el análisis de usabilidad (heurísticas y flujos de usuario) aseguró la trazabilidad total del proyecto, uniendo formalmente la planificación del diseño de interacción con el producto final implementado en el Sprint 1.
+      La rigurosidad en la documentación técnica (evidencias de repositorios y pruebas en Gherkin) junto con el análisis de usabilidad (heurísticas y flujos de usuario) aseguró la trazabilidad total del proyecto, uniendo formalmente la planificación del diseño de interacción con el producto final implementado en el Sprint 1.<br><br>
+      <strong>TF1:</strong><br>
+      En esta entrega final, la documentación escrita consolidó el Sprint Planning 2, el Sprint Backlog 2, las evidencias de desarrollo, pruebas, ejecución, servicios, despliegue y colaboración, además de las conclusiones y recomendaciones del informe. El equipo dejó trazabilidad completa del cierre técnico y académico de Lifeline para el Trabajo Final.
     </td>
   </tr>
 </table>
@@ -7952,6 +7960,14 @@ El video presenta la aplicación Lifeline y el recorrido del producto.
 
 12. Como duodécima conclusión, la aplicación móvil de esta entrega se instala y se abre sin internet. La pantalla de ingreso lo confirma, y también deja ver que la consulta de emergencia no pide cuenta. El archivo pesa porque lleva el modelo local. Eso es coherente con la decisión de orientar en el teléfono y no esperar a la nube.
 
+13. Como decimotercera conclusión, el Sprint 2 cerró lo que el primero dejó a medias. El balanceador reparte el tráfico entre dos instancias del backend, el broker quedó con cola durable y conexión cifrada, y el worker recupera trabajos fallidos sin duplicar casos. La arquitectura del diagrama ya se ve también en el despliegue.
+
+14. Como decimocuarta conclusión, la validación con ciudadanos y personal médico dejó cambios concretos en el producto. Se ampliaron los datos del paciente, se reforzó la identidad al enviar consultas, se mejoró el seguimiento local y se incorporó la lectura en voz alta de las indicaciones. Eso acerca la app a lo que pedían bajo estrés.
+
+15. Como decimoquinta conclusión, el APK final se generó, se firmó y se publicó con la URL correcta del backend. También se midió tamaño, instalación, arranque y memoria en teléfonos de gama media. La orientación offline sigue siendo el eje del producto, y el peso del modelo local queda como el costo de esa decisión.
+
+16. Como decimosexta conclusión, Lifeline llega al Trabajo Final como un sistema desplegado de punta a punta. Landing, backend, base de datos, broker, worker, balanceador y aplicación móvil responden juntos. El informe deja evidencia de planificación, desarrollo, pruebas, ejecución, servicios, despliegue y colaboración para ambos sprints.
+
 ## Recomendaciones
 
 1. Como primera recomendación, hay que cuidar con rigor las fuentes médicas que usa la app. Antes de agrandar el modelo hay que saber qué documentos entran, quién los valida y cómo se actualizan. Si eso se suelta, se pierde la confianza que pidieron en las entrevistas.
@@ -7970,13 +7986,21 @@ El video presenta la aplicación Lifeline y el recorrido del producto.
 
 8. Como octava recomendación, hay que volver a hablar con ambos públicos cuando haya un prototipo que se pueda tocar. Preguntar si entienden los pasos, si creen en las fuentes y si recibir los casos de verdad les ahorra tiempo. Hasta esa prueba, esto es un diseño bien armado. Todavía no es una prueba de campo.
 
-9. Como novena recomendación, la cola del broker no puede seguir creándose a mano en la consola. Si el contenedor se apaga y no hay un volumen que la conserve, el trabajo se pierde. Hay que dejarla declarada en el arranque, durable, para que un reinicio no borre lo que ya estaba en camino.
+9. Como novena recomendación, hay que mantener la cola del broker durable y versionada en el arranque. Ya no basta con haberla dejado funcionando una vez. Cada reinicio de la máquina virtual o del contenedor debe levantar la misma configuración, con volumen y TLS activos.
 
-10. Como décima recomendación, el siguiente paso del worker es cerrar el mensaje con el backend. Hoy el servicio está prendido. Falta comprobar que una consulta sincronizada se procesa una sola vez, aunque el mismo aviso llegue otra vez. Sin esa prueba, la cola está viva, pero el caso todavía no recorre el camino completo.
+10. Como décima recomendación, hay que seguir midiendo la idempotencia en producción. El camino outbox, broker, worker y backend ya se cerró, pero conviene repetir la prueba con mensajes repetidos después de cada cambio grande para no reabrir duplicados de casos.
 
-11. Como undécima recomendación, el APK hay que instalarlo antes del sismo, como ya dice la landing. Pesa más de dos gigabytes porque incluye el modelo local, y pedirlo el día de la emergencia, con la red caída, no es realista. Conviene dejar esa advertencia bien visible y revisar si el modelo se puede partir para que la descarga no sea tan pesada.
+11. Como undécima recomendación, el APK final sigue siendo pesado por el modelo local. Conviene avanzar en separarlo de la descarga inicial, o partirlo, y dejar más visible en la landing que la instalación debe hacerse antes del sismo. En una emergencia con la red caída, esa descarga no es realista.
 
-12. Como duodécima recomendación, las capturas muestran que los servicios están arriba. Eso todavía no dice qué pasa cuando muchos teléfonos vuelven a la vez. El broker está precisamente para absorber ese pico. Hay que probarlo con una ráfaga de mensajes, no solo con un aviso de prueba. El balanceador queda fuera de esta entrega y no hace falta adelantarlo antes de esa prueba.
+12. Como duodécima recomendación, con el balanceador y las dos instancias ya desplegados, hay que probar picos reales de sincronización. El broker y el NGINX están para absorber esa carga. Una ráfaga controlada de consultas y fotografías dirá si el conjunto aguanta cuando muchos teléfonos vuelven a la vez.
+
+13. Como decimotercera recomendación, hay que seguir cuidando las fuentes médicas con procedencia, edición y revisión registradas. Si se actualiza el índice o el modelo, también hay que volver a validar respuestas seguras ante información insuficiente y señales de gravedad.
+
+14. Como decimocuarta recomendación, conviene ampliar la accesibilidad más allá de la lectura en voz alta. Palabras clave como SOS y apoyos para personas ciegas o mudas salieron en la validación y todavía pueden mejorar el uso bajo estrés.
+
+15. Como decimoquinta recomendación, hay que mantener las notificaciones push alineadas con el estado real del caso. Un aviso solo debe marcarse como enviado cuando el proveedor confirma la entrega, y al cambiar de cuenta deben limpiarse las asociaciones viejas.
+
+16. Como decimosexta recomendación, Lifeline ya está listo para una prueba de campo acotada con ciudadanos y personal médico. Esa prueba debería recorrer consulta offline, sync, foto, asignación, atención, cierre y notificación, y dejar registro de fallos reales para la siguiente iteración del producto.
 
 # Video About-the-Team
 
