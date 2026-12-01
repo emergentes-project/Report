@@ -7638,7 +7638,68 @@ Los siguientes commits de `main` incluyen cambios en pruebas o validaciones veri
 | emergentes-project/lifeline-worker | main | badce1ad457ec1737b5f0f03e4d024eb2bce54b9 | Wait for backend readiness and persist transactional dead letters | Pruebas de espera por disponibilidad del backend y persistencia transaccional de dead letters. | 28-11-26 |
 | emergentes-project/lifeline-broker | main | 78b5b194069bd41e37b79cac611c51be01f32d80 | Persist queues at startup and upgrade existing Azure broker to TLS | Pruebas de persistencia de colas al iniciar y de actualización del broker a TLS. | 28-11-26 |
 
-#### 7.2.2.5. Execution Evidence for Sprint Review.
+#### 7.2.2.5. Execution Evidence for Sprint Review
+
+En este sprint se ejecutaron en el dispositivo las funcionalidades de optimización de entradas, orientación médica sin conexión, lectura en voz alta de las indicaciones, persistencia local segura, notificaciones de envío y gestión de casos por parte del personal médico. A continuación se muestran las vistas en el orden en que las recorre cada usuario: primero el ciudadano y después el personal médico. Las capturas corresponden a la aplicación instalada en un teléfono Android.
+
+**Datos del paciente y orientación sin conexión**
+
+Cuando el ciudadano solicita apoyo profesional, la aplicación pide los datos del paciente antes de generar la orientación. La pantalla muestra el indicador "Modo Offline · IA local activa", lo que confirma que el formulario se completa sin conexión. Luego, la orientación se genera en el dispositivo a partir de la descripción de la emergencia y de las fichas médicas locales.
+
+![Datos del paciente en modo offline](public/assets/images/chapter-7/sprint2-datos-paciente.png)
+
+*Lo que demuestra:* que el formulario de datos del paciente (nombre, edad, provincia y tipo de sangre) se muestra y acepta valores sin conexión.
+*Lo que no demuestra:* que los datos se envíen al servidor ni que el campo de provincia sea obligatorio, porque en la captura aparece vacío.
+
+![Orientación médica generada en el dispositivo](public/assets/images/chapter-7/sprint2-orientacion-medica.png)
+
+*Lo que demuestra:* que la orientación muestra la prioridad preliminar, las medidas iniciales, las indicaciones médicas numeradas, la recomendación de apoyo profesional y las fuentes utilizadas (MINSA, SAMU y Cruz Roja).
+*Lo que no demuestra:* que la respuesta se haya generado sin conexión, porque la cabecera de la captura indica que el dispositivo estaba conectado.
+
+**Lectura en voz alta de la orientación**
+
+Para que el ciudadano pueda atender a la persona sin mirar la pantalla, la orientación incorpora un control de lectura. El control permite pausar y detener la lectura, y resalta el paso que se está dictando.
+
+![Lectura en voz alta de la orientación](public/assets/images/chapter-7/sprint2-lectura-voz.png)
+
+*Lo que demuestra:* que el control de lectura aparece con el paso en curso ("Paso 1/4"), los botones de pausa y detención, y el indicador "Dictando" en el paso activo.
+*Lo que no demuestra:* el audio. La captura no permite comprobar que la voz se escuche correctamente en el dispositivo.
+
+**Confirmación de envío**
+
+Cuando la consulta pendiente se sincroniza con el servidor, la aplicación muestra un aviso local en la barra de notificaciones con el texto "Envío confirmado". Este aviso reemplaza a las notificaciones remotas del Sprint 1, ya que en este sprint se retiró Firebase y los avisos se generan en el propio dispositivo.
+
+![Aviso local de envío confirmado](public/assets/images/chapter-7/sprint2-notificacion-envio.png)
+
+*Lo que demuestra:* que la aplicación muestra un aviso local cuando la consulta se confirma por el servidor.
+*Lo que no demuestra:* el aviso de "caso asignado" ni el de "atención en curso", porque no aparecen en esta captura.
+
+**Gestión de casos del personal médico**
+
+El personal médico revisa los casos desde la pestaña "Casos disponibles", donde puede filtrarlos por estado y por provincia. Desde el detalle de cada caso revisa la descripción, las fotografías, la orientación generada y la ubicación del paciente. Al finalizar la atención, registra las observaciones y cierra el caso.
+
+![Listado de casos con filtro por estado](public/assets/images/chapter-7/sprint2-casos-disponibles.png)
+
+*Lo que demuestra:* que el listado muestra los casos con su estado, su nivel de apoyo urgente y sus observaciones, y que el filtro por estado funciona. Los casos mostrados están cerrados, por lo que la captura también evidencia que existen casos atendidos.
+*Lo que no demuestra:* la autoasignación de un caso disponible, porque la lista está filtrada por "Cerrado".
+
+![Detalle de un caso disponible](public/assets/images/chapter-7/sprint2-detalle-caso.png)
+
+*Lo que demuestra:* que el detalle muestra el estado, la prioridad, los datos del paciente, la descripción, la orientación generada y el mapa de ubicación, y que ofrece la acción "Autoasignar caso".
+*Lo que no demuestra:* que el caso se haya autoasignado. El caso no tiene fotografías adjuntas, lo que la pantalla indica con un marcador vacío.
+
+![Cierre del caso con observaciones](public/assets/images/chapter-7/sprint2-cerrar-caso.png)
+
+*Lo que demuestra:* que el panel de cierre recibe las observaciones de la atención y ofrece las acciones "Confirmar cierre" y "Cancelar".
+*Lo que no demuestra:* que el cierre se haya confirmado en esta captura. La confirmación se refleja en la lista de casos cerrados de la figura anterior, que muestra el caso #BFE0 con sus observaciones.
+
+**Video de ejecución**
+
+El recorrido completo de las funcionalidades ejecutadas en este sprint se encuentra en el siguiente video.
+
+| Video | Enlace |
+|---|---|
+| Execution Evidence – Sprint 2 | [Ver video](https://upcedupe-my.sharepoint.com/:v:/g/personal/u20211d760_upc_edu_pe/IQAk7NqtegwKTqmFiFEpfTkbAXse2hmoFb1o8KHQgEb-ALc?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=1zgF82) |
 
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review.
 
