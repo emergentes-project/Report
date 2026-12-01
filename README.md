@@ -210,6 +210,40 @@ Repositorio del informe: [GitHub — emergentes-project/Report](https://github.c
   </tr>
 </table>
 
+<table>
+  <tr>
+    <td colspan="2" align="center" style="font-weight: bold; font-size: 20px;">Evidencias y comentarios del TF1</td>
+  </tr>
+  <tr>
+    <td width="20%"><strong>Integrante</strong></td>
+    <td width="80%"><strong>Descripción de actividades</strong></td>
+  </tr>
+  <tr>
+    <td><strong>Roman Cruz, Natalia Bertha</strong></td>
+    <td>Actualicé el registro de versiones, el Project Report Collaboration Insights y la tabla de contenidos del informe final. Coordiné el Student Outcome del equipo y elaboré el Sprint Planning 2 y el Sprint Backlog 2. Además, lideré el cierre de desarrollo del Sprint 2, incluyendo la revisión de conexión con Supabase, la solicitud de apoyo cuando falla la IA, la trazabilidad de fuentes médicas, las migraciones de PostgreSQL, la generación y publicación del APK final, y la evaluación del tamaño y el rendimiento de la aplicación. También preparé la evaluación de integrantes y colaboré en la bibliografía, el PPT y el video de la entrega.</td>
+  </tr>
+  <tr>
+    <td><strong>Cacho Seminario, Diego Alonso</strong></td>
+    <td>Documenté la evidencia de ejecución y la documentación de servicios del Sprint 2. Completé la configuración del load balancer con NGINX para distribuir las solicitudes entre las instancias del backend, definiendo rutas, destinos, tiempos de espera y tratamiento de instancias no disponibles. Asimismo, participé en el Student Outcome, en la corrección de pruebas y accesibilidad móvil, en la bibliografía y en el material de exposición.</td>
+  </tr>
+  <tr>
+    <td><strong>Paico Calderon, July Zelmira</strong></td>
+    <td>Elaboré la evidencia de desarrollo y la suite de pruebas del Sprint 2, registrando commits, ramas y casos de prueba del cierre del producto. Colaboré en la corrección de presentación y accesibilidad de la aplicación móvil, y participé en el Student Outcome, la bibliografía y el PPT con su video.</td>
+  </tr>
+  <tr>
+    <td><strong>Solano Armas, Angelo Héctor</strong></td>
+    <td>Documenté la evidencia de despliegue del Sprint 2 y los insights de colaboración del sprint. Endurecí el broker y el worker con cola durable, TLS, recuperación de trabajos fallidos e idempotencia extremo a extremo, y apoyé la sincronización automática, las notificaciones push y la validación completa del recorrido. Actualicé las conclusiones y las recomendaciones, reelaboré el Video About-the-Product y participé en el Student Outcome, la bibliografía y el material de exposición.</td>
+  </tr>
+  <tr>
+    <td><strong>Conclusión</strong></td>
+    <td>En esta entrega final, el equipo cerró el Sprint 2 con las mejoras pendientes del producto, el balanceador, el APK final y la evidencia completa del informe. La colaboración permitió consolidar el desarrollo, las pruebas, la ejecución, los servicios, el despliegue y la documentación académica de Lifeline para la revisión final.</td>
+  </tr>
+  <tr>
+    <td><strong>Evidencia</strong></td>
+    <td><br><img src="public/assets/images/cover/github/tf.png" alt="Evidencia de commits del equipo en el TF"><br></td>
+  </tr>
+</table>
+
 <div style="page-break-after:always;break-after:page;">&nbsp;</div>
 
 # Contenido
