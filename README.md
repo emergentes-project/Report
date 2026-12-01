@@ -7617,6 +7617,27 @@ Se presentan las evidencias del avance en la implementación de los artefactos s
 
 ## 7.2.2.4 Testing Suite Evidence for Sprint Review
 
+![testing-gherkin.png](public/assets/images/chapter-7/testing-gherkin.png)
+
+Los siguientes commits de `main` incluyen cambios en pruebas o validaciones verificables. Como los mensajes originales no tienen cuerpo, la columna **Commit Message Body** resume brevemente las pruebas o validaciones asociadas a partir del propósito del commit.
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on (Date) |
+|---|---|---|---|---|---|
+| emergentes-project/lifeline-backend | main | fce4c554e859369a281cde43ebd4766a8ab175b5 | Limita conexiones PostgreSQL para las dos instancias | Pruebas de configuración de conexiones de base de datos para las dos instancias del backend. | 29-11-26 |
+| emergentes-project/lifeline-backend | main | 2091e62abb4301bdb53d181e8d3b8c26563549c6 | Amplía datos paciente | Pruebas de validación de los datos del paciente ampliados en la recepción de consultas. | 29-11-26 |
+| emergentes-project/lifeline-backend | main | 84b20f89315815b8d9956e425bf4c20caca47fff | Protege identidad ciudadana | Pruebas de protección de identidad del ciudadano en el registro de consultas y casos. | 29-11-26 |
+| emergentes-project/lifeline-backend | main | 2c6c2a93188c9063fba23539df09d6fc105a648b | Valida identidad enviada | Pruebas de validación de la identidad enviada con la consulta. | 29-11-26 |
+| emergentes-project/lifeline-backend | main | c5645cf337f55495c721926c577f5e9e21372e79 | fix medical profile error | Pruebas de corrección del perfil médico. | 29-11-26 |
+| emergentes-project/lifeline-backend | main | 44949977938e6fd15a232d58c60e277944c1b890 | Fix reliable consultation delivery, scoped tracking and outbox recovery | Pruebas de entrega confiable de consultas, seguimiento acotado y recuperación del outbox. | 28-11-26 |
+| emergentes-project/lifeline-backend | main | b60bf23f14f0946f404ccccb4605553707bdb5d2 | fix: return medical signup before verification | Pruebas del registro médico con respuesta previa a la verificación. | 30-11-26 |
+| emergentes-project/lifeline-mobile | main | 56e223498fdb7486739d6187052f05c57922026f | Recover pending consultations automatically and show authorized case tracking | Pruebas de recuperación automática de consultas pendientes y del seguimiento autorizado de casos. | 28-11-26 |
+| emergentes-project/lifeline-mobile | main | 6f0e2ead6d36a6828b185bdf2d39cbf7d4ecca2d | feat(guidance): add text-to-speech voice reading for medical orientation steps | Pruebas unitarias y de widget para la reproducción de voz y los controles de iniciar, pausar, reanudar y detener. | 28-11-26 |
+| emergentes-project/lifeline-mobile | main | f8aa195e71b39138ac29d976f5b8eec6f450915a | Corrige import duplicado | Verificación de compilación tras eliminar el import duplicado. | 29-11-26 |
+| emergentes-project/lifeline-mobile | main | d31fec5a11fa53c22885388cdc2e329419c08ae0 | fix medical profile error | Pruebas de corrección del perfil médico en la aplicación. | 29-11-26 |
+| emergentes-project/lifeline-mobile | main | f9adda3e81e94cbf46b5b598d35f6ec1ccd4acdc | fix: make medical signup resilient to slow backend | Pruebas del registro médico ante respuestas lentas del backend. | 30-11-26 |
+| emergentes-project/lifeline-worker | main | badce1ad457ec1737b5f0f03e4d024eb2bce54b9 | Wait for backend readiness and persist transactional dead letters | Pruebas de espera por disponibilidad del backend y persistencia transaccional de dead letters. | 28-11-26 |
+| emergentes-project/lifeline-broker | main | 78b5b194069bd41e37b79cac611c51be01f32d80 | Persist queues at startup and upgrade existing Azure broker to TLS | Pruebas de persistencia de colas al iniciar y de actualización del broker a TLS. | 28-11-26 |
+
 #### 7.2.2.4. Testing Suite Evidence for Sprint Review.
 
 #### 7.2.2.5. Execution Evidence for Sprint Review.
