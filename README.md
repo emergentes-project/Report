@@ -1790,6 +1790,8 @@ En coherencia con los segmentos objetivo, el diseño se orienta a satisfacer las
 
 Para lograrlo, el proceso de diseño se guía por Attribute-Driven Design (ADD) y Domain-Driven Design (DDD) a nivel estratégico, de modo que las decisiones arquitectónicas consideren atributos de calidad como usabilidad, disponibilidad, performance y fiabilidad, junto con la organización del dominio en bounded contexts. En particular, se adopta un enfoque offline-first con IA on-device y RAG sobre una base médica local para la orientación inmediata, complementado con un backend modular que permite sincronizar y gestionar casos de forma confiable cuando se recupera la conexión. Este propósito de diseño constituye el punto de partida para las siguientes secciones del informe, en las que se desarrollan los drivers arquitectónicos, los escenarios de calidad y las decisiones de arquitectura que concretan la solución.
 
+Asimismo, hemos identificado que en versiones futuras de este proyecto se podría usar n8n en la orquestación automática de notificaciones y actualizaciones de estado de los casos cuando las consultas pendientes se sincronizan al recuperar la conexión, de modo que el aviso al ciudadano y al personal médico, el reintento de trabajos fallidos y el registro del resultado queden coordinados en un solo flujo. Este proceso resulta crítico en Lifeline porque, tras un sismo, muchas consultas pueden quedar almacenadas en el dispositivo y enviarse de forma concentrada cuando vuelve la señal. En ese momento conviene encadenar, sin intervención manual, la confirmación de recepción en el backend, la creación o actualización del caso, la publicación del trabajo asíncrono hacia el broker, la notificación al personal médico disponible y el aviso al ciudadano sobre el estado de su solicitud. n8n permitiría modelar ese recorrido como un flujo visual que conecte el backend, el mensaje de estado, los reintentos ante fallos temporales y un registro auditable del resultado, sin alterar el diseño offline-first ni la orientación con IA local que ya resuelve la emergencia en el teléfono. En la versión actual del proyecto esa orquestación no está implementada con n8n; se plantea únicamente como una mejora futura para reducir acoplamiento operativo y facilitar la supervisión del ciclo de sincronización y atención.
+
 ### 4.1.2. Attribute-Driven Design Inputs
 
 #### 4.1.2.1. Primary Functionality (Primary User Stories)
@@ -7651,6 +7653,82 @@ A continuación, se detallan los endpoints documentados organizados por bounded 
 | lifeline-broker | main | `78b5b194069bd41e37b79cac611c51be01f32d80` | Persist queues at startup and upgrade existing Azure broker to TLS | 28-11-26 |
 
 #### 7.2.2.7. Software Deployment Evidence for Sprint Review.
+
+En el Sprint 2 se documentó la actualización del despliegue de Lifeline respecto de la entrega anterior. Además del backend principal ya publicado en Azure App Service, la evidencia de esta sección incorpora la segunda instancia del backend, el punto de entrada público del gateway NGINX alojado en la máquina virtual de Azure, la continuidad de esa máquina para broker y worker, la base PostgreSQL en Supabase, la compilación y publicación automatizada del backend mediante GitHub Actions, y la disponibilidad del APK 1.0.0. Las capturas siguientes son las aportadas para esta revisión; no se incluyen evidencias que no hayan sido entregadas.
+
+**Evidencias de despliegue**
+
+**Figura 1. Gateway NGINX, verificación de salud**
+
+La captura muestra la respuesta JSON del endpoint healthz en el dominio público lifeline-broker-bf52ef8b.canadacentral.cloudapp.azure.com. El componente se identifica como lifeline-gateway y el estado reportado es UP. Eso demuestra que el gateway responde por internet desde la máquina virtual de Azure. No demuestra, por sí sola, que NGINX esté repartiendo solicitudes entre las dos instancias del backend.
+
+<p align="center">
+  <img src="public/assets/images/chapter-7/sprint2-gateway-healthz.png" alt="Figura 1. Respuesta UP del gateway lifeline-gateway">
+</p>
+
+**Figura 2. Gateway NGINX, consulta de roles a través del punto de entrada**
+
+La captura muestra la respuesta JSON de /api/v1/roles en el mismo dominio del gateway. Se observan los roles CITIZEN y MEDICAL_PROFESSIONAL. Eso demuestra que, a través del gateway desplegado en la VM, una solicitud HTTP llega a la API y obtiene datos de roles. Relaciona el punto de entrada público con el backend de Lifeline, sin acreditar todavía el balanceo entre instancias.
+
+<p align="center">
+  <img src="public/assets/images/chapter-7/sprint2-gateway-roles.png" alt="Figura 2. Respuesta de roles a través del gateway">
+</p>
+
+**Figura 3. Máquina virtual vm-lifeline en Azure**
+
+La captura corresponde a la información general de la máquina virtual vm-lifeline, grupo rg-lifeline, estado En ejecución, Ubuntu 24.04, Canadá Central, tamaño Standard_B2pls_v2, IP pública 52.139.32.116 y DNS lifeline-broker-bf52ef8b.canadacentral.cloudapp.azure.com. Las etiquetas indican project: lifeline y purpose: broker-worker. Eso demuestra que la VM que aloja el gateway, y que en la arquitectura del proyecto también sostiene broker y worker, permanece provisionada y en ejecución. No muestra por sí sola los contenedores ActiveMQ ni el servicio del worker.
+
+<p align="center">
+  <img src="public/assets/images/chapter-7/sprint2-vm-lifeline.png" alt="Figura 3. Máquina virtual vm-lifeline en ejecución">
+</p>
+
+**Figura 4. Backend principal backend-lifeline en Azure App Service**
+
+La captura muestra el App Service backend-lifeline, grupo backend-emergentes, estado En ejecución, Linux, Java 21 SE, plan ASP-backendemergentes-b5b8 (B1: 1), Canadá Central, proveedor de implementación GitHubAction y repositorio https://github.com/emergentes-project/lifeline-backend. Eso demuestra que la instancia principal del backend sigue publicada en Azure y vinculada al flujo de GitHub Actions. No demuestra el recorrido completo de una consulta ni el consumo del worker.
+
+<p align="center">
+  <img src="public/assets/images/chapter-7/sprint2-backend-lifeline.png" alt="Figura 4. App Service backend-lifeline en ejecución">
+</p>
+
+**Figura 5. Segunda instancia backend-lifeline-2 en Azure App Service**
+
+La captura muestra el App Service backend-lifeline-2, mismo grupo backend-emergentes, estado En ejecución, Linux, Java 21 SE, estado de tiempo de ejecución Correcto y dominio backend-lifeline-2.azurewebsites.net. Eso demuestra la existencia de una segunda instancia del backend en Azure App Service, necesaria para el esquema de entrada por NGINX. En esta vista el proveedor de implementación aparece como None, por lo que no se afirma aquí que esa segunda instancia se actualice con el mismo flujo de Actions que la primera.
+
+<p align="center">
+  <img src="public/assets/images/chapter-7/sprint2-backend-lifeline-2.png" alt="Figura 5. App Service backend-lifeline-2 en ejecución">
+</p>
+
+**Figura 6. Compilación y despliegue del backend con GitHub Actions**
+
+La captura muestra ejecuciones exitosas del flujo Build and deploy JAR app to Azure Web App - backend-lifeline en el repositorio lifeline-backend. Se observan la corrida número 10, commit fix: return medical signup before verification, y la corrida número 9, commit Limita conexiones PostgreSQL para las dos instancias. Eso demuestra que el backend principal se construye y publica de forma automatizada hacia Azure Web App. No demuestra el despliegue de la landing ni el del APK.
+
+<p align="center">
+  <img src="public/assets/images/chapter-7/sprint2-backend-actions.png" alt="Figura 6. Ejecuciones exitosas de GitHub Actions del backend">
+</p>
+
+**Figura 7. Publicación del APK 1.0.0 en el repositorio móvil**
+
+La captura muestra el README de lifeline-mobile con la sección Descarga para Android. El enlace corresponde a Lifeline 1.0.0 (APK), con tamaño 2.64 GiB porque incluye el modelo local, y la descarga se indica desde OneDrive de la universidad. Eso demuestra la publicación del paquete Android 1.0.0 y su punto de descarga documentado. No demuestra, por sí sola, que la aplicación esté instalada y abierta en un teléfono.
+
+<p align="center">
+  <img src="public/assets/images/chapter-7/sprint2-mobile-apk.png" alt="Figura 7. Enlace de descarga del APK 1.0.0">
+</p>
+
+**Figura 8. Proyecto PostgreSQL en Supabase**
+
+La captura muestra el panel del proyecto lifeline-emergentes en Supabase, rama main marcada como PRODUCTION, región East US (us-east-1) y base primaria con compute Nano. En la vista se observa el estado Unhealthy, sin repositorio conectado y sin migraciones registradas en ese panel. Eso demuestra que el proyecto de base de datos existe en Supabase; no permite afirmar, desde esta sola captura, que el estado operativo del proyecto sea saludable.
+
+<p align="center">
+  <img src="public/assets/images/chapter-7/sprint2-supabase-dashboard.png" alt="Figura 8. Panel del proyecto Supabase lifeline-emergentes">
+</p>
+
+**Figura 9. Verificación SQL de PostgreSQL en Supabase**
+
+La captura muestra una consulta en el SQL Editor del proyecto Lifeline-Emergentes. El resultado indica base_de_datos postgres, version_postgresql 17.11 y fecha_verificacion 2026-12-01 06:15:29.366779+00. Eso demuestra que la base PostgreSQL del proyecto responde a consultas en producción y confirma la versión del motor. PostgreSQL está alojado en Supabase, no en Azure Database for PostgreSQL.
+
+<p align="center">
+  <img src="public/assets/images/chapter-7/sprint2-supabase-sql.png" alt="Figura 9. Verificación de PostgreSQL 17.11 en Supabase">
+</p>
 
 #### 7.2.2.8. Team Collaboration Insights during Sprint.
 
