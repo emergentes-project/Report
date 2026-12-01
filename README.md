@@ -89,6 +89,12 @@
 | 3.6 | 12/11/2026 | Solano Armas, Angelo Héctor | Desarrollo de 7.2.1.8. Team Collaboration Insights during Sprint y 7.4. Video About-the-Product; incorporación de entrevistas de validación, actualización de Student Outcome y de Evidencias y comentarios de la TB2. |
 | 3.7 | 13/11/2026 | Paico Calderon, July Zelmira | Desarrollo de 6.4.3. Applications Mock-ups, 6.5. Applications Prototyping, 7.2.1.5. Execution Evidence for Sprint Review y 7.2.1.6. Services Documentation Evidence for Sprint Review; actualización de 6.4.2. Applications Wireflow Diagrams, entrevistas de validación y Anexos. |
 | 3.8 | 13/11/2026 | Cacho Seminario, Diego Alonso | Actualización de 7.3.3. Evaluaciones según heurísticas e incorporación de imágenes de apoyo. |
+| 4.1 | 22/11/2026 | Roman Cruz, Natalia Bertha | Actualización de la tabla de contenido; desarrollo de 7.2.2.1. Sprint Planning 2 y 7.2.2.2. Sprint Backlog 2. |
+| 4.2 | 24/11/2026 | Paico Calderon, July Zelmira | Desarrollo de 7.2.2.3. Development Evidence for Sprint Review y 7.2.2.4. Testing Suite Evidence for Sprint Review. |
+| 4.3 | 26/11/2026 | Cacho Seminario, Diego Alonso | Desarrollo de 7.2.2.5. Execution Evidence for Sprint Review y 7.2.2.6. Services Documentation Evidence for Sprint Review. |
+| 4.4 | 28/11/2026 | Solano Armas, Angelo Héctor | Desarrollo de 7.2.2.7. Software Deployment Evidence for Sprint Review y 7.2.2.8. Team Collaboration Insights during Sprint. |
+| 4.5 | 30/11/2026 | Solano Armas, Angelo Héctor | Actualización de Conclusiones y recomendaciones; reelaboración de 7.4. Video About-the-Product. |
+| 4.6 | 30/11/2026 | Roman Cruz, Natalia Bertha | Actualización de Registro de versiones, Project Report Collaboration Insights, Student Outcome y Evaluación de integrantes. |
 
 <div style="page-break-after:always;break-after:page;">&nbsp;</div>
 
