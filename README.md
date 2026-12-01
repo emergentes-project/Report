@@ -7638,8 +7638,6 @@ Los siguientes commits de `main` incluyen cambios en pruebas o validaciones veri
 | emergentes-project/lifeline-worker | main | badce1ad457ec1737b5f0f03e4d024eb2bce54b9 | Wait for backend readiness and persist transactional dead letters | Pruebas de espera por disponibilidad del backend y persistencia transaccional de dead letters. | 28-11-26 |
 | emergentes-project/lifeline-broker | main | 78b5b194069bd41e37b79cac611c51be01f32d80 | Persist queues at startup and upgrade existing Azure broker to TLS | Pruebas de persistencia de colas al iniciar y de actualización del broker a TLS. | 28-11-26 |
 
-#### 7.2.2.4. Testing Suite Evidence for Sprint Review.
-
 #### 7.2.2.5. Execution Evidence for Sprint Review.
 
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review.
