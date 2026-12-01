@@ -7582,6 +7582,41 @@ El Sprint 2 corresponde al sprint final de Lifeline y contempla todas las histor
 
 #### 7.2.2.3. Development Evidence for Sprint Review.
 
+Se presentan las evidencias del avance en la implementación de los artefactos según el alcance del sprint 2, a través de commits de `main` realizados entre el 16 de noviembre y el 1 de diciembre de 2026 en los repositorios del proyecto. Las fechas se expresan en hora de Lima (UTC-5).
+
+| Repository | Branch | Commit ID | Commit Message | Committed on Date |
+|---|---|---|---|---|
+| lifeline-mobile | main | d22478636b5745c3edd1d5a5c4bef5f6ccf5deb0 | Corrige consultas y acceso | 26-11-26 |
+| lifeline-mobile | main | 56e223498fdb7486739d6187052f05c57922026f | Recover pending consultations automatically and show authorized case tracking | 28-11-26 |
+| lifeline-mobile | main | 6f0e2ead6d36a6828b185bdf2d39cbf7d4ecca2d | feat(guidance): add text-to-speech voice reading for medical orientation steps | 28-11-26 |
+| lifeline-mobile | main | 3d09cb83286aec3810f933559491b2473720240f | Use the Lifeline gateway and preserve guidance voice support | 29-11-26 |
+| lifeline-mobile | main | 6f22ce4f3b8319895aba3326c7193c59621c894f | Mejora flujo consultas | 29-11-26 |
+| lifeline-mobile | main | 497ce23f41ea32341bd1e382ee1ce0d7f2cb53da | Traza fuentes médicas | 29-11-26 |
+| lifeline-mobile | main | 0f1ccf81a29149ce4643f0c402f0355078983a0f | Documenta rendimiento móvil | 29-11-26 |
+| lifeline-mobile | main | f8aa195e71b39138ac29d976f5b8eec6f450915a | Corrige import duplicado | 29-11-26 |
+| lifeline-mobile | main | ec870a15914c9ffbcbbc801846039e01822ec011 | Preserve team patient and medical source updates in Firebase release | 29-11-26 |
+| lifeline-mobile | main | 8b223e7777db19fce7c427db85aaeff820916eaa | Enable the Firebase Android release 1.0.3 | 29-11-26 |
+| lifeline-mobile | main | d31fec5a11fa53c22885388cdc2e329419c08ae0 | fix medical profile error | 29-11-26 |
+| lifeline-mobile | main | f68b2ab8086e6394fee2714e8ba2601d8b76d963 | Merge branch 'main' of https://github.com/emergentes-project/lifeline-mobile | 29-11-26 |
+| lifeline-mobile | main | cca60128f025bc51f25b121a7ba8c0300e53eb32 | Retira Firebase y conserva avisos locales sin conexión | 29-11-26 |
+| lifeline-mobile | main | 50d9871ab176c2b8250bd9d12deeb46dd7065315 | Merge remote-tracking branch 'origin/main' into correcciones-lifeline | 29-11-26 |
+| lifeline-mobile | main | a7552fe8af0fc49ef222903f39196f347976c1a2 | Prepara APK 1.0.4 sin Firebase con perfil médico actualizado | 29-11-26 |
+| lifeline-mobile | main | f9adda3e81e94cbf46b5b598d35f6ec1ccd4acdc | fix: make medical signup resilient to slow backend | 30-11-26 |
+| lifeline-backend | main | 44949977938e6fd15a232d58c60e277944c1b890 | Fix reliable consultation delivery, scoped tracking and outbox recovery | 28-11-26 |
+| lifeline-backend | main | 2091e62abb4301bdb53d181e8d3b8c26563549c6 | Amplía datos paciente | 29-11-26 |
+| lifeline-backend | main | 84b20f89315815b8d9956e425bf4c20caca47fff | Protege identidad ciudadana | 29-11-26 |
+| lifeline-backend | main | a03a4c7e37336dad3df1d8c99e22dd29fd3a82c4 | Versiona esquema PostgreSQL | 29-11-26 |
+| lifeline-backend | main | 2c6c2a93188c9063fba23539df09d6fc105a648b | Valida identidad enviada | 29-11-26 |
+| lifeline-backend | main | c5645cf337f55495c721926c577f5e9e21372e79 | fix medical profile error | 29-11-26 |
+| lifeline-backend | main | 4c219f348b5ba2a338b4db0279bff056838aa0c6 | Retira mensajería Firebase sin alterar gestión de casos | 29-11-26 |
+| lifeline-backend | main | e9d3d84cf38e44c72e4e01a89099eabebaec4370 | Merge remote-tracking branch 'origin/main' into correcciones-lifeline | 29-11-26 |
+| lifeline-backend | main | fce4c554e859369a281cde43ebd4766a8ab175b5 | Limita conexiones PostgreSQL para las dos instancias | 29-11-26 |
+| lifeline-backend | main | b60bf23f14f0946f404ccccb4605553707bdb5d2 | fix: return medical signup before verification | 30-11-26 |
+| lifeline-worker | main | badce1ad457ec1737b5f0f03e4d024eb2bce54b9 | Wait for backend readiness and persist transactional dead letters | 28-11-26 |
+| lifeline-broker | main | 78b5b194069bd41e37b79cac611c51be01f32d80 | Persist queues at startup and upgrade existing Azure broker to TLS | 28-11-26 |
+
+## 7.2.2.4 Testing Suite Evidence for Sprint Review
+
 #### 7.2.2.4. Testing Suite Evidence for Sprint Review.
 
 #### 7.2.2.5. Execution Evidence for Sprint Review.
