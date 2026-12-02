@@ -8282,4 +8282,4 @@ Unión Internacional de Telecomunicaciones. (2020). *ITU guidelines for national
 
 **Anexo N — Link de descarga de la app:** https://upcedupe-my.sharepoint.com/:u:/g/personal/u202310148_upc_edu_pe/IQDxtcZBh6N3QbDju23wXp3bAcy9W_pYjhe8YwWVsAJJrwk?download=1
 
-**Anexo O — Video de exposición TF1:** 
+**Anexo O — Video de exposición TF1:** https://upcedupe-my.sharepoint.com/:v:/g/personal/u202310148_upc_edu_pe/IQCviV8DtxxWQYkCz-helf2lAXvIjmZzF2khBAJ4Xdf1424?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=xNRd65
