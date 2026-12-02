@@ -5319,7 +5319,7 @@ Dentro de la máquina, el broker es el contenedor lifeline-broker, imagen apache
 
 **Aplicación móvil**
 
-La aplicación Flutter se entrega como APK de Android, versión 1.0.0, desde el README del repositorio lifeline-mobile. El archivo pesa 2.64 GB porque incluye el modelo local. Su identificador SHA-256 es D0EC50B217C604AC58DBD5B2C50DF7B0E400120E376F0FD111731D81097D245E. La descarga se aloja en el OneDrive de la Universidad Peruana de Ciencias Aplicadas.
+La aplicación Flutter se entrega como APK de Android, versión 1.0.4, desde el README del repositorio lifeline-mobile. El archivo pesa 2.64 GB porque incluye el modelo local. Su identificador SHA-256 es D0EC50B217C604AC58DBD5B2C50DF7B0E400120E376F0FD111731D81097D245E. La descarga se aloja en el OneDrive de la Universidad Peruana de Ciencias Aplicadas.
 
 <p align="center">
   <img src="public/assets/images/chapter-7/deploy-mobile-apk.png" alt="Enlace de descarga del APK 1.0.0">
@@ -7126,7 +7126,7 @@ El recorrido completo de la aplicación en este sprint se puede ver en el siguie
 
 #### 7.2.1.6. Services Documentation Evidence for Sprint Review.
 
-En este sprint se documentaron los servicios web del backend de Lifeline con OpenAPI mediante springdoc. La documentación se llama Lifeline Backend API, versión 1.0.0, y declara la autenticación con token Bearer (`bearerAuth`). Swagger UI está habilitado en el perfil local, en `http://localhost:8080/swagger-ui/index.html`. En el perfil de producción de Azure, la documentación queda desactivada para no exponer el contrato públicamente.
+En este sprint se documentaron los servicios web del backend de Lifeline con OpenAPI mediante springdoc. La documentación se llama Lifeline Backend API, versión 1.0.4, y declara la autenticación con token Bearer (`bearerAuth`). Swagger UI está habilitado en el perfil local, en `http://localhost:8080/swagger-ui/index.html`. En el perfil de producción de Azure, la documentación queda desactivada para no exponer el contrato públicamente.
 
 Los endpoints se agrupan por bounded context. IAM cubre la autenticación y los perfiles. Case Management cubre la recepción de consultas y la gestión de casos. Notifications cubre el registro de los dispositivos que reciben avisos.
 
@@ -7267,7 +7267,7 @@ Supabase responde en el proyecto Lifeline-Emergentes. La consulta de verificaci�
 
 **Aplicación móvil**
 
-El README del repositorio lifeline-mobile publica el APK 1.0.0. El archivo incluye el modelo local y se descarga desde el OneDrive de la universidad.
+El README del repositorio lifeline-mobile publica el APK 1.0.4. El archivo incluye el modelo local y se descarga desde el OneDrive de la universidad.
 
 <p align="center">
   <img src="public/assets/images/chapter-7/sprint-mobile-apk.png" alt="Enlace de descarga del APK 1.0.0">
@@ -7703,7 +7703,7 @@ El recorrido completo de las funcionalidades ejecutadas en este sprint se encuen
 
 #### 7.2.2.6. Services Documentation Evidence for Sprint Review.
 
-En el Sprint 2 se consolidó y expandió la documentación técnica de los servicios web del backend de Lifeline mediante OpenAPI 3.0 con SpringDoc (Lifeline Backend API, versión 1.1.0). Se mantiene el esquema de seguridad global con token Bearer JWT (bearerAuth). La interfaz interactiva de Swagger UI se encuentra disponible en el entorno local a través de http://localhost:8080/swagger-ui/index.html. Siguiendo las directrices de seguridad de la solución, en el perfil de producción (prod) de Azure App Service la exposición pública del contrato se encuentra deshabilitada (springdoc.api-docs.enabled: false, springdoc.swagger-ui.enabled: false), canalizándose todo el consumo mediante el API Gateway / Load Balancer en NGINX desplegado en la máquina virtual (https://lifeline-broker-bf52ef8b.canadacentral.cloudapp.azure.com).
+En el Sprint 2 se consolidó y expandió la documentación técnica de los servicios web del backend de Lifeline mediante OpenAPI 3.0 con SpringDoc (Lifeline Backend API, versión 1.1.0). Se mantiene el esquema de seguridad global con token Bearer JWT (bearerAuth). Siguiendo las directrices de seguridad de la solución, en el perfil de producción (prod) de Azure App Service la exposición pública del contrato se encuentra deshabilitada (springdoc.api-docs.enabled: false, springdoc.swagger-ui.enabled: false), canalizándose todo el consumo mediante el API Gateway / Load Balancer en NGINX desplegado en la máquina virtual (https://lifeline-broker-bf52ef8b.canadacentral.cloudapp.azure.com).
 
 A continuación, se detallan los endpoints documentados organizados por bounded context y ámbito operativo.
 
@@ -7769,7 +7769,7 @@ A continuación, se detallan los endpoints documentados organizados por bounded 
 
 #### 7.2.2.7. Software Deployment Evidence for Sprint Review.
 
-En el Sprint 2 se documentó la actualización del despliegue de Lifeline respecto de la entrega anterior. Además del backend principal ya publicado en Azure App Service, la evidencia de esta sección incorpora la segunda instancia del backend, el punto de entrada público del gateway NGINX alojado en la máquina virtual de Azure, la continuidad de esa máquina para broker y worker, la base PostgreSQL en Supabase, la compilación y publicación automatizada del backend mediante GitHub Actions, y la disponibilidad del APK 1.0.0. Las capturas siguientes son las aportadas para esta revisión; no se incluyen evidencias que no hayan sido entregadas.
+En el Sprint 2 se documentó la actualización del despliegue de Lifeline respecto de la entrega anterior. Además del backend principal ya publicado en Azure App Service, la evidencia de esta sección incorpora la segunda instancia del backend, el punto de entrada público del gateway NGINX alojado en la máquina virtual de Azure, la continuidad de esa máquina para broker y worker, la base PostgreSQL en Supabase, la compilación y publicación automatizada del backend mediante GitHub Actions, y la disponibilidad del APK 1.0.4. Las capturas siguientes son las aportadas para esta revisión; no se incluyen evidencias que no hayan sido entregadas.
 
 **Evidencias de despliegue**
 
@@ -7821,12 +7821,12 @@ La captura muestra ejecuciones exitosas del flujo Build and deploy JAR app to Az
   <img src="public/assets/images/chapter-7/sprint2-backend-actions.png" alt="Figura 6. Ejecuciones exitosas de GitHub Actions del backend">
 </p>
 
-**Figura 7. Publicación del APK 1.0.0 en el repositorio móvil**
+**Figura 7. Publicación del APK 1.0.4 en el repositorio móvil**
 
-La captura muestra el README de lifeline-mobile con la sección Descarga para Android. El enlace corresponde a Lifeline 1.0.0 (APK), con tamaño 2.64 GiB porque incluye el modelo local, y la descarga se indica desde OneDrive de la universidad. Eso demuestra la publicación del paquete Android 1.0.0 y su punto de descarga documentado. No demuestra, por sí sola, que la aplicación esté instalada y abierta en un teléfono.
+La captura muestra el README de lifeline-mobile con la sección Descarga para Android. El enlace corresponde a Lifeline 1.0.4 (APK), con tamaño 2.64 GiB porque incluye el modelo local, y la descarga se indica desde OneDrive de la universidad. Eso demuestra la publicación del paquete Android 1.0.4 y su punto de descarga documentado. No demuestra, por sí sola, que la aplicación esté instalada y abierta en un teléfono.
 
 <p align="center">
-  <img src="public/assets/images/chapter-7/sprint2-mobile-apk.png" alt="Figura 7. Enlace de descarga del APK 1.0.0">
+  <img src="public/assets/images/chapter-7/sprint2-mobile-apk.png" alt="Figura 7. Enlace de descarga del APK 1.0.4">
 </p>
 
 **Figura 8. Proyecto PostgreSQL en Supabase**
@@ -8275,3 +8275,7 @@ Unión Internacional de Telecomunicaciones. (2020). *ITU guidelines for national
 **Anexo L — Video About the Team:** https://upcedupe-my.sharepoint.com/:v:/g/personal/u202310148_upc_edu_pe/IQDFrYgckJpVQKcIQ9mKSYlqAWbRBs2PTL218g-35ecpa5g?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=jbgoh3
 
 **Anexo M — Video About the Product:** https://upcedupe-my.sharepoint.com/:v:/g/personal/u20231b775_upc_edu_pe/IQDqfITUm2xIRYtwzfHrB681AcanZatWzrw54L8a3EbRUlk?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=WUX6z2
+
+**Anexo N — Link de descarga de la app:** https://upcedupe-my.sharepoint.com/:u:/g/personal/u202310148_upc_edu_pe/IQDxtcZBh6N3QbDju23wXp3bAcy9W_pYjhe8YwWVsAJJrwk?download=1
+
+**Anexo O — Video de exposición TF1:** 
