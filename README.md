@@ -499,7 +499,7 @@ Repositorio del informe: [GitHub — emergentes-project/Report](https://github.c
       <strong>TP1:</strong><br>
       El equipo mantuvo la rigurosidad en la documentación escrita de los nuevos avances y las correcciones, logrando además plasmar el trabajo en diapositivas estructuradas con un nivel de redacción preciso, accesible y profesional según el público objetivo.<br><br>
       <strong>TB2:</strong><br>
-      La rigurosidad en la documentación técnica (evidencias de repositorios y pruebas en Gherkin) junto con el análisis de usabilidad (heurísticas y flujos de usuario) aseguró la trazabilidad total del proyecto, uniendo formalmente la planificación del diseño de interacción con el producto final implementado en el Sprint 1.<br><br>
+      La rigurosidad en la documentación técnica (evidencias de repositorios y pruebas en Gherkin) junto con el análisis de usabilidad (heurísticas y flujos de usuario) aseguró la trazabilidad total del proyecto, uniendo formalmente la planificación del diseño de interacción con el producto final implementado en el Sprint 1.
       <strong>TF1:</strong><br>
       En esta entrega final, la documentación escrita consolidó el Sprint Planning 2, el Sprint Backlog 2, las evidencias de desarrollo, pruebas, ejecución, servicios, despliegue y colaboración, además de las conclusiones y recomendaciones del informe. El equipo dejó trazabilidad completa del cierre técnico y académico de Lifeline para el Trabajo Final.
     </td>
